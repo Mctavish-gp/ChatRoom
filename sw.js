@@ -1,4 +1,4 @@
-const C="cr8";
+const C="cr10";
 const CORE=["./","kst.js?v=1","packs.js?v=1","stickers.js","supabase.js"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.allSettled(CORE.map(u=>c.add(u)))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
